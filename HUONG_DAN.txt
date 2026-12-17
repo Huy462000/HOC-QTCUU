@@ -1,0 +1,12 @@
+HUONG DAN SU DUNG - On thi OSCM
+
+1. Giai nen thu muc nay (co file oscm_on_tap_local.html).
+2. Copy 2 file sach PDF cua ban vao CUNG thu muc voi file html:
+   - Chase__Robert_2020_OSCM-McGraw-Hill.pdf  (ban 2020, cac nhan "Sach p.X" dung ban nay)
+   - Chase__Robert_2014_OSCM-McGraw-Hill.pdf  (ban 2014, chua duoc link)
+   Giu nguyen ten file de link hoat dong.
+3. Mo file oscm_on_tap_local.html bang Chrome hoac Edge.
+4. Bam nhan "Sach p.X" de mo dung trang trong PDF 2020.
+   Neu PDF khong nhay dung trang, nhan Ctrl+G (Windows) hoac Cmd+Option+G (Mac) va nhap so trang.
+
+Luu y: sach khong duoc dua kem thu muc nay. Ban tu them file sach cua minh.

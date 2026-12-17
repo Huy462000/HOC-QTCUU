@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ôn thi Quản trị chuỗi cung ứng (OSCM) – bản tương tác</title>
+<style>
+:root{--navy:#1B3A5C;--blue:#2E6B9E;--gray:#5A6A7A;--line:#D6E0E8;--text:#1A1A1A;--ok:#1E7D32;--okbg:#E8F5E9;--bad:#C0392B;--badbg:#FBEAEA;--c1:#2E6B9E;--c2:#16A085;--c7:#E67E22;--c9:#8E44AD;--c14:#27AE60;--c16:#C0392B;--c18:#2980B9}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(circle at 10% 0%,#FFE3F1 0,transparent 40%),radial-gradient(circle at 90% 10%,#DFF6FF 0,transparent 40%),radial-gradient(circle at 50% 100%,#FFF6D9 0,transparent 45%),#F7F5FF;color:var(--text);line-height:1.6;min-height:100vh}
+header{background:linear-gradient(120deg,#6C5CE7,#0984E3,#00B894,#FDCB6E,#E17055);background-size:200% 200%;animation:grad 12s ease infinite;color:#fff;padding:24px 20px;position:relative;overflow:hidden}
+@keyframes grad{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+header h1{margin:0 0 4px;font-size:23px}
+header p{margin:0;opacity:.9;font-size:14px}
+nav{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;box-shadow:0 2px 8px rgba(27,58,92,.06)}
+nav button{border:1px solid var(--line);background:#fff;color:var(--navy);font-weight:600;padding:7px 12px;border-radius:999px;cursor:pointer;font-size:13px;transition:transform .15s,background .2s,color .2s}
+nav button:hover{transform:translateY(-2px)}
+nav button[data-t="t0"]{border-color:#6C5CE7;color:#6C5CE7}
+nav button[data-c="c1"]{border-color:var(--c1);color:var(--c1)}
+nav button[data-c="c2"]{border-color:var(--c2);color:var(--c2)}
+nav button[data-c="c7"]{border-color:var(--c7);color:var(--c7)}
+nav button[data-c="c9"]{border-color:var(--c9);color:var(--c9)}
+nav button[data-c="c14"]{border-color:var(--c14);color:var(--c14)}
+nav button[data-c="c16"]{border-color:var(--c16);color:var(--c16)}
+nav button[data-c="c18"]{border-color:var(--c18);color:var(--c18)}
+nav button[data-t="tc"]{border-color:#E84393;color:#E84393}
+nav button[data-t="tq"]{border-color:#8E44AD;color:#8E44AD}
+nav button[data-t="tk"]{border-color:#27AE60;color:#27AE60}
+nav button.on{background:var(--navy);color:#fff;border-color:var(--navy);box-shadow:0 4px 10px rgba(27,58,92,.25)}
+nav button[data-c="c1"].on{background:var(--c1);border-color:var(--c1)}
+nav button[data-c="c2"].on{background:var(--c2);border-color:var(--c2)}
+nav button[data-c="c7"].on{background:var(--c7);border-color:var(--c7)}
+nav button[data-c="c9"].on{background:var(--c9);border-color:var(--c9)}
+nav button[data-c="c14"].on{background:var(--c14);border-color:var(--c14)}
+nav button[data-c="c16"].on{background:var(--c16);border-color:var(--c16)}
+nav button[data-c="c18"].on{background:var(--c18);border-color:var(--c18)}
+main{max-width:980px;margin:0 auto;padding:18px 16px 60px}
+section.tab{display:none}
+section.tab.on{display:block;animation:fadeUp .45s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+h2{font-size:21px;margin:14px 0 10px;color:var(--accent,var(--navy));border-left:8px solid var(--accent,var(--navy));padding:4px 0 4px 12px;border-radius:6px;background:linear-gradient(90deg,color-mix(in srgb,var(--accent,var(--navy)) 18%,transparent),transparent)}
+h3{color:var(--accent,var(--blue));font-size:16px;margin:16px 0 6px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0;box-shadow:0 2px 6px rgba(27,58,92,.05);animation:fadeUp .5s ease both}
+.card.acc{border-top:6px solid var(--accent,var(--navy));background:linear-gradient(160deg,color-mix(in srgb,var(--accent,var(--navy)) 12%,#fff),#fff 55%)}
+.tag{display:inline-block;font-size:12px;padding:3px 10px;border-radius:999px;background:var(--accent,var(--blue));color:#fff;margin:2px 4px 2px 0;font-weight:600;box-shadow:0 2px 6px color-mix(in srgb,var(--accent,var(--blue)) 40%,transparent)}
+.pg{display:inline-block;font-size:12px;padding:2px 9px;border-radius:6px;background:#FFF4D6;color:#8A5A00;font-weight:600;margin-left:6px;border:1px solid #F5D98A;text-decoration:none;transition:transform .15s,background .2s}
+.pg:hover{transform:translateY(-1px);background:#FFE58F}
+details{background:linear-gradient(135deg,#fff,color-mix(in srgb,var(--accent,var(--blue)) 10%,#fff));border:1px solid var(--line);border-left:8px solid var(--accent,var(--blue));border-radius:12px;margin:10px 0;padding:10px 14px;transition:box-shadow .2s}
+details:hover{box-shadow:0 4px 14px rgba(27,58,92,.08)}
+details[open]{animation:fadeUp .35s ease both}
+details summary{cursor:pointer;font-weight:700;color:var(--accent,var(--navy));list-style:none;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+details summary::before{content:"▸";color:var(--accent,var(--blue));transition:transform .25s;display:inline-block}
+details[open] summary::before{transform:rotate(90deg)}
+details[open] summary{margin-bottom:8px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0;overflow:hidden;border-radius:8px}
+th{background:var(--accent,var(--navy));color:#fff;text-align:left;padding:8px 10px}
+td{border-bottom:1px solid var(--line);padding:7px 10px;vertical-align:top}
+tr:nth-child(even) td{background:#FAFCFE}
+code,.f{font-family:ui-monospace,Menlo,Consolas,monospace;background:#EDF4F9;padding:2px 7px;border-radius:5px;font-size:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+label{display:block;font-size:13px;color:var(--gray);margin-top:8px}
+input,select{width:100%;padding:9px;border:1px solid var(--line);border-radius:9px;font-size:14px;margin-top:3px}
+.out{margin-top:12px;padding:12px 14px;border-radius:12px;background:linear-gradient(135deg,#FFE8F4,#E3F7FF,#EEFDEA,#FFF6DA);font-size:15px;animation:pop .35s ease both}
+@keyframes pop{from{transform:scale(.97);opacity:.4}to{transform:none;opacity:1}}
+.out b{color:var(--accent,var(--navy));font-size:17px}
+.quiz .q{font-weight:700;margin-top:12px;color:var(--navy)}
+.quiz label{color:var(--text);font-size:14px;margin:5px 0;cursor:pointer;padding:6px 8px;border-radius:8px}
+.quiz label:hover{background:#EDF4F9}
+.quiz input{width:auto;margin-right:8px}
+.res{margin-top:6px;font-size:14px;padding:7px 10px;border-radius:8px;display:none}
+.res.ok{display:block;background:var(--okbg);color:var(--ok)}
+.res.bad{display:block;background:var(--badbg);color:var(--bad)}
+.check label{display:flex;gap:9px;align-items:flex-start;color:var(--text);margin:9px 0;cursor:pointer;font-size:15px;padding:6px 8px;border-radius:8px}
+.check label:hover{background:#EDF4F9}
+.check input{width:auto;margin-top:5px;accent-color:var(--c14)}
+.check label.done{color:var(--ok);text-decoration:line-through;opacity:.8}
+.prog{height:12px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:8px}
+.prog div{height:100%;width:0;background:linear-gradient(90deg,#16A085,#27AE60,#F1C40F);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+button.act{background:linear-gradient(120deg,var(--navy),var(--c18));color:#fff;border:0;padding:10px 18px;border-radius:10px;cursor:pointer;font-size:14px;margin-top:12px;font-weight:600;box-shadow:0 4px 12px rgba(27,58,92,.25)}
+.note{font-size:13px;color:var(--gray)}
+.hero{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}
+.stat{flex:1 1 150px;background:linear-gradient(135deg,#FF7EB3,#FF758C);color:#fff;border-radius:14px;padding:14px;text-align:center;box-shadow:0 6px 16px rgba(255,117,140,.35);animation:fadeUp .5s ease both}
+.stat b{display:block;font-size:26px;color:#fff}
+.stat span{font-size:13px;color:#fff;opacity:.95;font-weight:600}
+.stat:nth-child(2){background:linear-gradient(135deg,#4FACFE,#00F2FE);box-shadow:0 6px 16px rgba(0,242,254,.3)}
+.stat:nth-child(3){background:linear-gradient(135deg,#43E97B,#38F9D7);box-shadow:0 6px 16px rgba(56,249,215,.3)}
+.stat:nth-child(4){background:linear-gradient(135deg,#FA709A,#FEE140);box-shadow:0 6px 16px rgba(250,112,154,.3)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Ôn thi Quản trị chuỗi cung ứng (OSCM)</h1>
+  <p>Tóm tắt slide + sách Chase (2020), bài tập đã giải có số trang, case study, máy tính và bài tự kiểm tra.</p>
+</header>
+
+<nav id="nav">
+  <button data-t="t0" class="on">Tổng quan</button>
+  <button data-t="t1" data-c="c1">Ch1</button>
+  <button data-t="t2" data-c="c2">Ch2</button>
+  <button data-t="t7" data-c="c7">Ch7</button>
+  <button data-t="t9" data-c="c9">Ch9</button>
+  <button data-t="t14" data-c="c14">Ch14</button>
+  <button data-t="t16" data-c="c16">Ch16</button>
+  <button data-t="t18" data-c="c18">Ch18</button>
+  <button data-t="tc">Máy tính</button>
+  <button data-t="tq">Tự kiểm tra</button>
+  <button data-t="tk">Checklist</button>
+</nav>
+
+<main>
+
+<section class="tab on" id="t0" style="--accent:#1B3A5C">
+  <h2>Cách học</h2>
+  <div class="hero">
+    <div class="stat"><b>7</b><span>chương</span></div>
+    <div class="stat"><b>12+</b><span>bài tập đã giải</span></div>
+    <div class="stat"><b>8</b><span>case study</span></div>
+    <div class="stat"><b>7</b><span>câu tự kiểm tra</span></div>
+  </div>
+  <div class="card acc">
+    <p>Mỗi chương có màu riêng. Trong mỗi chương: <span class="tag">Ý chính</span><span class="tag">Bài tập đã giải</span><span class="tag">Case study</span><span class="tag">Lưu ý thi</span>. Nhãn <span class="pg">Sách p.X</span> là link mở đúng trang trong file PDF sách Chase 2020 nằm cùng thư mục với trang này. Số trang là số thứ tự trong file PDF, không phải số in trên sách.</p>
+    <p class="note">Mẹo: tự giải trước, rồi mới mở sách đúng trang để đối chiếu.</p>
+  </div>
+  <h3>Bản đồ slide → chương sách</h3>
+  <table style="--accent:#1B3A5C">
+    <tr><th>Slide</th><th>Chương (sách 2020)</th><th>Nội dung chính</th></tr>
+    <tr><td>C1 Tổng quan LMS</td><td>Ch1</td><td>Định nghĩa, SCOR, hàng hóa và dịch vụ, chỉ số hiệu suất</td></tr>
+    <tr><td>C2 Chiến lược</td><td>Ch2</td><td>Chiến lược, tính năng suất, bền vững</td></tr>
+    <tr><td>C7 Quy trình sản xuất</td><td>Ch7</td><td>Loại sản xuất, bố trí mặt bằng, điểm hòa vốn, nút thắt</td></tr>
+    <tr><td>C9 Dịch vụ</td><td>Ch9</td><td>Tam giác dịch vụ, biến thiên do khách hàng, thiết kế dịch vụ</td></tr>
+    <tr><td>C14 Tinh gọn</td><td>Ch14</td><td>Lean, VSM, kanban, chuỗi tinh gọn</td></tr>
+    <tr><td>C16 Tìm nguồn cung ứng</td><td>Ch16</td><td>Chiến lược nguồn cung, bullwhip, TCO, tìm nguồn xanh</td></tr>
+    <tr><td>C18 Dự báo</td><td>Ch18</td><td>SMA, WMA, SES, Holt, hồi quy, mùa vụ, sai số</td></tr>
+  </table>
+</section>
+
+<section class="tab" id="t1" style="--accent:#2E6B9E">
+  <h2>Chương 1: Tổng quan chuỗi cung ứng</h2>
+  <div class="card acc">
+    <h3>Ý chính</h3>
+    <ul>
+      <li><b>Hiệu quả (efficiency)</b> là làm đúng cách, <b>hiệu lực (effectiveness)</b> là làm đúng việc.</li>
+      <li><b>Hàng hóa</b> là vật thể sở hữu được; <b>dịch vụ</b> là hoạt động vô hình, thường sản xuất và tiêu thụ cùng lúc.</li>
+      <li><b>SCOR</b> có năm quy trình: Plan, Source, Make, Deliver, Return.</li>
+      <li><b>Năng suất</b> có ba loại: từng phần, đa yếu tố, và tổng.</li>
+      <li><b>Triple bottom line</b>: kinh tế, xã hội, môi trường.</li>
+    </ul>
+  </div>
+  <details open><summary>Analytics: chỉ số tài chính (Wall Street) <a class="pg" href="Chase__Robert_2020_OSCM-McGraw-Hill.pdf#page=94">Sách p.94–95</a></summary>
+    <p>Bài này cần báo cáo tài chính thật của công ty nên không giải sẵn ở đây. Cách làm: tính biên lợi nhuận, vòng quay tồn kho, số ngày thu tiền, rồi so với ngành trong cùng kỳ.</p>
+  </details>
+</section>
+
+<section class="tab" id="t2" style="--accent:#16A085">
+  <h2>Chương 2: Chiến lược và năng suất</h2>
+  <div class="card acc">
+    <h3>Ý chính</h3>
+    <ul>
+      <li><b>Tiêu chí cạnh tranh</b>: chi phí, chất lượng, tốc độ, độ tin cậy, tính linh hoạt. <b>Tiêu chí quyết định</b> (order winner) khác <b>tiêu chí đủ điều kiện</b> (order qualifier).</li>
+      <li><b>Quản lý rủi ro</b> gồm ba bước: nhận diện, đánh giá, xử lý.</li>
+      <li><b>Năng suất</b> = đầu ra / đầu vào. Năng suất đa yếu tố gộp nhiều đầu vào lại.</li>
+    </ul>
+  </div>
+  <details><summary>Bài đã giải: năng suất từng phần và đa yếu tố <a class="pg" href="Chase__Robert_2020_OSCM-McGraw-Hill.pdf#page=129">Sách p.129</a></summary>
+    <p>Công ty ghế dùng lao động và nguyên liệu làm đầu vào. Năm trước: năng suất lao động 2,20 và nguyên liệu 2,75. Năm nay: lao động 2,33 và nguyên liệu 2,80.</p>
+    <p>Năng suất tổng (đa yếu tố) giảm từ 1,05 xuống 1,04, vì chi phí đầu vào tăng nhanh hơn đầu ra.</p>
+    <p class="note">Nếu đề cho chi phí thay vì số lượng, quy về cùng đơn vị trước khi chia.</p>
+  </details>
+  <details><summary>Bài tập: thay đổi năng suất theo phần trăm (câu 18–20) <a class="pg" href="Chase__Robert_2020_OSCM-McGraw-Hill.pdf#page=130">Sách p.130</a></summary>
+    <p>Tính % thay đổi = (mới − cũ) / cũ × 100. Câu 18: tăng 6,7%. Câu 19: giảm 4,9%. Câu 20: 10,68 → 11,13 đơn vị mỗi giờ.</p>
+  </details>
+  <details><summary>Case: The Tao of Timbuk2 <a class="pg" href="Chase__Robert_2020_OSCM-McGraw-Hill.pdf#page=136">Sách p.136–139</a></summary>
+    <p><b>Tóm tắt:</b> Timbuk2 làm túi cho người đi xe đạp và người đi lại. Công ty muốn cá nhân hóa sản phẩm và giao nhanh, nên phải cân nhắc giữa tùy biến và quy mô.</p>
+    <p><b>Điểm cần nhớ:</b> xác định tiêu chí quyết định (thường là tùy biến và thời gian giao), rồi chọn cách sản xuất phù hợp.</p>
+  </details>
+</section>
+
+<section class="tab" id="t7" style="--accent:#E67E22">
+  <h2>Chương 7: Quy trình sản xuất</h2>
+  <div class="card acc">
+    <h3>Ý chính</h3>
+    <ul>
+      <li>Loại sản xuất: <b>MTS</b> (theo tồn kho), <b>ATO</b> (lắp ráp theo đơn), <b>MTO</b> (sản xuất theo đơn), <b>ETO</b> (thiết kế theo đơn). Điểm tách đơn hàng (decoupling point) quyết định mức tồn kho.</li>
+      <li>Bố trí mặt bằng: dự án, nhóm máy, tế bào, dây chuyền lắp ráp, dây chuyền liên tục.</li>
+      <li><b>Điểm hòa vốn</b> = chi phí cố định / (giá − biến phí đơn vị).</li>
+      <li><b>Nút thắt</b> là công đoạn chậm nhất, quyết định công suất cả dây chuyền.</li>
+    </ul>
+  </div>
+  <details><summary>Bài tập: điểm hòa vốn (câu 8–14) <a class="pg" href="Chase__Robert_2020_OSCM-McGraw-Hill.pdf#page=408">Sách khoảng p.408–410</a></summary>
+    <ul>
+      <li>Câu 8: 20.000 cuốn sách.</li>
+      <li>Câu 9: 7.500 đơn vị.</li>
+      <li>Câu 10: 900 đơn vị. Lợi nhuận 500 → 1.400. Nếu biến phí trung bình 0,25 thì lợi nhuận 1.200; 0,50 thì 1.800; 1,50 là không thể có lãi.</li>
+      <li>Câu 11: 9.500 dặm.</li>
+      <li>Câu 12: khoảng 727 đơn vị (tỷ lệ 1:1) và khoảng 690 đơn vị (tỷ lệ 1:4).</li>
+      <li>Câu 13: khoảng 2.223 gói.</li>
+      <li>Câu 14: không nên mua. Lợi nhuận 1.000 giảm còn 0.</li>
+    </ul>
+    <p class="note">Tự làm lại trước khi xem. Thử đổi số trong tab Máy tính.</p>
+  </details>
+  <details><summary>Bài đã giải: robot và cáp (batch) <a class="pg" href="Chase__Robert_2020_OSCM-McGraw-Hill.pdf#page=404">Sách p.404–406</a></summary>
+    <p>Điểm hòa vốn dây chuyền robot là 832.000 xe. Cáp: batch 100 cho 133,3 sợi/giờ với chi phí 3,75; batch 200 cho 160 sợi/giờ với chi phí 3,13. Batch lớn giảm chi phí đơn vị vì phân bổ được thời gian setup.</p>
+  </details>
+  <details><summary>Bài tập: Goodparts (câu 15, tìm nút thắt) <a class="pg" href="Chase__Robert_2020_OSCM-McGraw-Hill.pdf#page=410">Sách p.410</a></summary>
+    <table style="--accent:#E67E22">
+      <tr><th>Phần</th><th>Công suất</th><th>Nút thắt</th><th>Ghi chú</th></tr>
+      <tr><td>a</td><td>5.600 chiếc/tuần</td><td>Dây chuyền 1</td><td>Theo công đoạn chậm nhất</td></tr>
+      <tr><td>b</td><td>8.000 chiếc/tuần</td><td>Khoan</td><td>Chi phí ≈ 1,81</td></tr>
+      <tr><td>c</td><td>9.600 chiếc/tuần</td><td>Lắp ráp cuối</td><td>Chi phí ≈ 1,79</td></tr>
+    </table>
+    <p class="note">Phần (e) chưa rõ đề nên chưa giải. Câu 16 cần số liệu trong sách.</p>
+  </details>
+  <details><summary>Case: Circuit Board Fabricators (CBF) <a class="pg" href="Chase__Robert_2020_OSCM-McGraw-Hill.pdf#page=412">Sách p.412–416 (Exhibit 7.8 ở p.415)</a></summary>
+    <p><b>Tóm tắt:</b> Công đoạn làm sạch và phủ là nút thắt, chạy 900 bản mỗi ngày. Tỷ lệ tốt qua các công đoạn là 85% và 95%.</p>
+    <p><b>Tính:</b> bản tốt mỗi ngày ≈ 900 × 0,85 × 0,95 ≈ 727. Muốn 1.000 bản tốt cần khoảng 1.238 bản đầu vào mỗi ngày. Kiểm tra cuối chỉ cho khoảng 1.181, nên mục tiêu 1.000 khó đạt nếu không mở rộng nút thắt.</p>
+    <p><b>Thảo luận:</b> tăng công suất nút thắt trước, rồi giảm tỷ lệ lỗi ở đầu nguồn.</p>
+  </details>
+</section>
+
+<section class="tab" id="t9" style="--accent:#8E44AD">
+  <h2>Chương 9: Quản lý dịch vụ</h2>
+  <div class="card acc">
+    <h3>Ý chính</h3>
+    <ul>
+      <li><b>Tam giác dịch vụ</b>: chiến lược, hệ thống vận hành, con người và khách hàng.</li>
+      <li><b>Biến thiên do khách hàng</b> gây ra: sáu loại, bốn chiến lược xử lý.</li>
+      <li><b>Bản thiết kế dịch vụ (service blueprint)</b> có đường nhìn thấy (line of visibility).</li>
+      <li><b>Poka-yoke</b>: thiết kế để tránh lỗi ngay từ đầu.</li>
+      <li><b>Dịch vụ tiếp xúc cao</b> khác <b>tiếp xúc thấp</b> ở mức khách hàng tham gia.</li>
+    </ul>
+  </div>
+  <details open><summary>Case: South Beach Pizza <a class="pg" href="Chase__Robert_2020_OSCM-McGraw-Hill.pdf#page=528">Sách p.528–531</a></summary>
+    <p><b>Hướng làm:</b> xác định dịch vụ nào tiếp xúc cao, dịch vụ nào chuẩn hóa được, và chỗ nào cần poka-yoke. Vẽ bản thiết kế để thấy điểm nghẽn thời gian chờ.</p>
+    <p><b>Gợi ý trả lời:</b> tách hoạt động khách thấy với hậu trường, đề xuất quy trình chuẩn để giảm biến thiên, rồi đo lại thời gian chờ.</p>
+  </details>
+  <details><summary>Câu hỏi thảo luận <a class="pg" href="Chase__Robert_2020_OSCM-McGraw-Hill.pdf#page=525">Sách p.525</a></summary>
+    <p>Tesco và Amazon Go cho thấy công nghệ đổi cách khách hàng tham gia. Thảo luận nên nêu lợi ích (nhanh, ít lỗi) và rủi ro (chi phí, trải nghiệm không đồng đều).</p>
+  </details>
+</section>
+
+<section class="tab" id="t14" style="--accent:#27AE60">
+  <h2>Chương 14: Chuỗi cung ứng tinh gọn</h2>
+  <div class="card acc">
+    <h3>Ý chính</h3>
+    <ul>
+      <li><b>Lean</b> loại bỏ lãng phí. Toyota Production System có hai trụ cột: giảm lãng phí và tôn trọng con người.</li>
+      <li><b>Hệ thống kéo (pull)</b>: chỉ sản xuất khi công đoạn sau cần. Lean cần sản xuất ổn định.</li>
+      <li><b>VSM</b>: vẽ bản đồ hiện tại, rồi bản đồ tương lai. Đo thời gian gia tăng giá trị và lead time.</li>
+      <li><b>Lead time tại kho</b> = tồn kho / nhu cầu mỗi ngày.</li>
+      <li><b>Kanban</b>: k = D × L × (1 + S) / C.</li>
+    </ul>
+  </div>
+  <details open><summary>Ví dụ 14.1: số bộ thẻ kanban (k = 6) <a class="pg" href="Chase__Robert_2020_OSCM-McGraw-Hill.pdf#page=855">Sách p.855</a></summary>
+    <p>Nhu cầu D = 12 pint mỗi ngày, thời gian chờ L = 1 ngày, tồn an toàn S = 200%, thùng C = 6 pint.</p>
+    <p class="f">k = 12 × 1 × (1 + 2) / 6 = 6</p>
+    <p>Cần 6 bộ thẻ kanban. Mỗi lần mở một thùng, một thẻ được gửi để đặt thêm 6 pint.</p>
+  </details>
+  <details><summary>Solved Problem: VSM bulông <a class="pg" href="Chase__Robert_2020_OSCM-McGraw-Hill.pdf#page=865">Sách p.865–866</a></summary>
+    <table style="--accent:#27AE60">
+      <tr><th>Chỉ số</th><th>Hiện tại</th><th>Sau cải tiến</th></tr>
+      <tr><td>Thời gian gia tăng giá trị</td><td>28,88 giây</td><td>Giảm do bỏ bước</td></tr>
+      <tr><td>Lead time sản xuất</td><td>66,1 ngày</td><td>50,89 ngày</td></tr>
+    </table>
+    <p>Lead time giảm 23%. Đặt thêm hệ thống kéo ở nhiều nơi sẽ còn tốt hơn.</p>
+  </details>
+  <details><summary>Case: Quality Parts Company <a class="pg" href="Chase__Robert_2020_OSCM-McGraw-Hill.pdf#page=873">Sách p.873–875</a></summary>
+    <p><b>Tóm tắt:</b> xưởng làm gizmo cho hãng máy tính, có model X, Y và model Z phải phay đầu tiên. Phế phẩm khoảng 10% mỗi công đoạn, lô sản xuất lớn (100–300 chiếc).</p>
+    <p><b>Takt:</b> nhu cầu 150 chiếc/tháng, khoảng 21 ngày làm việc, tức 7,1 chiếc/ngày. Ca 8 giờ (480 phút) cho takt ≈ 68 phút/chiếc. Các trạm đều dưới takt, nên dây chuyền theo nhịp là đủ.</p>
+    <ol>
+      <li>Thay đổi nào ngược với tinh gọn? Đặt hàng tự động để giữ skid đầy, thêm kiểm tra viên, và giữ máy luôn bật đều tạo tồn kho và lãng phí.</li>
+      <li>Đề xuất: nối các trạm bằng kanban, giảm lô xuống 20–30 chiếc, giảm setup theo SMED, kiểm tra ngay tại trạm.</li>
+      <li>Hệ thống kéo: mỗi trạm chỉ làm khi trạm sau lấy thẻ kanban.</li>
+      <li>Áp dụng: bắt đầu từ một dây chuyền model X, đo trước và sau, dùng 5S và setup nhanh, rồi mở rộng sang Y và Z.</li>
+    </ol>
+  </details>
+  <details><summary>Ví dụ VSM dây chuyền dòng <span class="pg">Vị trí trong sách chưa xác minh</span></summary>
+    <p>Bản đồ hiện tại có lead time 4,5 ngày, sản xuất theo lô và đẩy, nhiều tồn kho và chờ đợi. Bản đồ tương lai có lead time 0,25 ngày nhờ dòng liên tục và kéo, và loại 7 lãng phí.</p>
+    <p><b>Thảo luận:</b> (1) bỏ hàng chờ thì không còn đệm khi máy hỏng, nên phải bảo trì phòng ngừa. (2) công nhân có thể lo mất việc, cần giải thích và đào tạo. (3) giữ công nhân bận bằng 5S, bảo trì và đào tạo đa kỹ năng.</p>
+  </details>
+  <details><summary>Case: Pro Fishing Boats (VSM chuỗi toàn cầu) <a class="pg" href="Chase__Robert_2020_OSCM-McGraw-Hill.pdf#page=878">Sách p.878–881</a></summary>
+    <p><b>Tóm tắt:</b> Pro Fishing có hai nhà máy ở Mỹ. Linh kiện nhập từ Trung Quốc đã làm dừng dây chuyền. Công ty đặt tồn kho 6 tuần cho mọi linh kiện nhập, không thấy nhà cung cấp cấp 1, đặt hàng bằng fax, dự báo theo kiểu 90–60–30 ngày.</p>
+    <p><b>Hành trình linh kiện (không tính tồn kho):</b> sản xuất 3 ngày, bốc xếp cảng 1 tuần, xe tải 3 ngày, tàu 14 ngày, cảng Los Angeles và hải quan 5 ngày, tàu hỏa tới Chicago 7 ngày, lưu Chicago nửa tuần, xe tới kho 2 ngày. Tổng ≈ 44,5 ngày.</p>
+    <p><b>Tồn kho thêm:</b> 9 tuần thành phẩm (63 ngày) ở nhà cung cấp, 6 tuần (42 ngày) ở kho Pro Fishing. Tổng gần 150 ngày, chưa tính nguyên liệu.</p>
+    <ol>
+      <li>VSM cần thêm: tồn kho từng điểm, thời gian làm việc ở nhà cung cấp cấp 2, tỷ lệ lỗi, chi phí vận chuyển, luồng thông tin.</li>
+      <li>Rủi ro: cảng, hải quan, thời gian tàu, nhà cung cấp cấp 2 (chỉ đặt theo PO), dự báo và đơn hàng bằng fax làm chậm thông tin.</li>
+      <li>Cơ hội: chia sẻ nhu cầu và tồn kho với nhà cung cấp, đặt hàng điện tử, rút ngắn thời gian cảng và hải quan, thay tồn kho 6 tuần đồng loạt bằng đệm chọn lọc theo rủi ro.</li>
+    </ol>
+    <p><b>Nhận định:</b> tồn kho 6 tuần giảm rủi ro ngắn hạn nhưng không sửa được nguyên nhân là thiếu thông tin và dự báo kém. Cần xem lại, không nên áp dụng đại trà.</p>
+  </details>
+</section>
+
+<section class="tab" id="t16" style="--accent:#C0392B">
+  <h2>Chương 16: Tìm nguồn cung ứng và mua hàng toàn cầu</h2>
+  <div class="card acc">
+    <h3>Ý chính</h3>
+    <ul>
+      <li><b>Tìm nguồn chiến lược</b> là phát triển và quản lý quan hệ với nhà cung cấp để có hàng chất lượng với giá hợp lý.</li>
+      <li><b>Hiệu ứng roi da (bullwhip)</b>: đơn hàng dao động càng mạnh khi đi ngược từ khách hàng về nhà sản xuất.</li>
+      <li><b>Khung bất định cung–cầu</b>: chọn chiến lược theo mức không chắc chắn của cầu và của cung.</li>
+      <li><b>Thuê ngoài</b> giảm chi phí, tăng chuyên môn, nhưng làm mất kiểm soát và tăng rủi ro gián đoạn.</li>
+      <li><b>Tìm nguồn xanh</b> có sáu bước; tiết kiệm tài chính thường khó đo và hoàn vốn chậm.</li>
+      <li><b>TCO</b>: không chỉ giá mua mà cả vận chuyển, tồn kho, chất lượng và rủi ro.</li>
+    </ul>
+  </div>
+  <details open><summary>Analytics: Grainger (chi phí và gộp hàng) <a class="pg" href="Chase__Robert_2020_OSCM-McGraw-Hill.pdf#page=971">Sách p.971–975</a></summary>
+    <p><b>Giả định:</b> tổng 190.000 CBM mỗi năm. 89% đi thẳng từ nhà cung cấp (169.100 CBM), 11% qua trung tâm gom (20.900 CBM). Trong hàng đi thẳng, 21% vào container 20 ft và 79% vào 40 ft. Container 20 ft chứa 34 CBM, 40 ft chứa 67 CBM, đóng đầy 85%. Cước 480 USD (20 ft) và 600 USD (40 ft). Trung tâm gom: 4 điểm, mỗi điểm 75.000 USD/năm cố định, biến phí 4,90 USD/CBM, container 40 ft đầy 96%.</p>
+    <h3>Câu 1: chi phí hiện tại</h3>
+    <table style="--accent:#C0392B">
+      <tr><th>Khoản mục</th><th>Cách tính</th><th>Chi phí (USD)</th></tr>
+      <tr><td>Container 20 ft đi thẳng</td><td>35.511 / (34 × 0,85) ≈ 1.229 × 480</td><td>589.800</td></tr>
+      <tr><td>Container 40 ft đi thẳng</td><td>133.589 / (67 × 0,85) ≈ 2.346 × 600</td><td>1.407.400</td></tr>
+      <tr><td>Trung tâm gom: cố định</td><td>4 × 75.000</td><td>300.000</td></tr>
+      <tr><td>Trung tâm gom: biến phí</td><td>20.900 × 4,90</td><td>102.410</td></tr>
+      <tr><td>Trung tâm gom: container 40 ft</td><td>20.900 / (67 × 0,96) ≈ 325 × 600</td><td>194.960</td></tr>
+      <tr><td><b>Tổng</b></td><td></td><td><b>≈ 2.594.600</b> (≈ 13,66/CBM)</td></tr>
+    </table>
+    <h3>Câu 2: gộp về một trung tâm ở Thượng Hải</h3>
+    <p>Khối lượng 20 ft cộng trung tâm gom: 35.511 + 20.900 = 56.411 CBM, vượt 50.000 nên biến phí giảm còn 1,40.</p>
+    <table style="--accent:#C0392B">
+      <tr><th>Khoản mục</th><th>Chi phí (USD)</th></tr>
+      <tr><td>Container 40 ft đi thẳng (không đổi)</td><td>1.407.400</td></tr>
+      <tr><td>Một trung tâm: cố định</td><td>75.000</td></tr>
+      <tr><td>Một trung tâm: biến phí 56.411 × 1,40</td><td>78.980</td></tr>
+      <tr><td>Một trung tâm: container 40 ft 56.411 / 64,32 ≈ 877 × 600</td><td>526.200</td></tr>
+      <tr><td><b>Tổng</b></td><td><b>≈ 2.087.600</b>, tiết kiệm ≈ 507.000 (≈ 19,5%)</td></tr>
+    </table>
+    <h3>Câu 3: nhận xét</h3>
+    <ul>
+      <li>Phương án gộp hấp dẫn nhưng dựa vào giả định đầy 96% và mức 1,40. Nếu thực tế không đạt, lợi ích giảm.</li>
+      <li>Phụ thuộc một trung tâm: rủi ro tắc cảng và thời tiết. Nên có dự phòng.</li>
+      <li>Khối lượng tăng 15%/năm, sau 5 năm gần gấp đôi (~380.000 CBM). Cần tính lại khi tăng trưởng.</li>
+      <li>Chưa tính: tồn kho trên hành trình dài, tỷ giá, thuế và hải quan, đầu tư công nghệ, kiểm tra chất lượng tại Kansas City.</li>
+      <li><b>Đề xuất:</b> triển khai theo giai đoạn, bắt đầu bằng một đầu mối, đo KPI (chi phí/CBM, tỷ lệ container đầy, thời gian giao) rồi mới mở rộng.</li>
+    </ul>
+  </details>
+</section>
+
+<section class="tab" id="t18" style="--accent:#2980B9">
+  <h2>Chương 18: Dự báo</h2>
+  <div class="card acc">
+    <h3>Ý chính</h3>
+    <ul>
+      <li>Dự báo luôn sai. Mục tiêu là sai số nhỏ và ổn định, và theo dõi sai số thường xuyên.</li>
+      <li><b>Định tính</b>: chuyên gia, khảo sát, Delphi. <b>Định lượng</b>: chuỗi thời gian (trung bình động, làm mượt mũ, Holt), hồi quy, mùa vụ.</li>
+      <li><b>Sai số</b>: e_t = A_t − F_t. MAD = trung bình |e_t|. RSFE = tổng e_t. Tracking signal = RSFE / MAD (±4 hoặc ±6 là chấp nhận được). MAPE = trung bình |e_t| / A_t.</li>
+    </ul>
+  </div>
+  <details open><summary>Solved Problem 1: trung bình động và làm mượt mũ (donut, bánh mì) <a class="pg" href="Chase__Robert_2020_OSCM-McGraw-Hill.pdf#page=1038">Sách p.1038–1039</a></summary>
+    <table style="--accent:#2980B9">
+      <tr><th>Ngày</th><th>SMA (đơn giản)</th><th>WMA (0,4 / 0,3 / 0,2 / 0,1)</th></tr>
+      <tr><td>Thứ Hai</td><td>2.325</td><td>2.350</td></tr>
+      <tr><td>Thứ Ba</td><td>2.125</td><td>2.160</td></tr>
+      <tr><td>Thứ Tư</td><td>2.375</td><td>2.400</td></tr>
+      <tr><td>Thứ Năm</td><td>1.875</td><td>1.900</td></tr>
+      <tr><td>Thứ Sáu</td><td>1.950</td><td>1.980</td></tr>
+      <tr><td>Chủ nhật</td><td>2.850</td><td>2.880</td></tr>
+      <tr><td><b>Cả tuần</b></td><td>≈ 13.500</td><td>≈ 13.670</td></tr>
+    </table>
+    <p>Bánh mì, làm mượt mũ đơn với α = 0,1: dự báo ban đầu 21.900. Thực tế 22.500 thì dự báo kỳ kế tiếp = 21.960.</p>
+    <p class="note">Trọng số lớn cho ngày gần nhất làm dự báo bám sát hơn.</p>
+  </details>
+  <details><summary>Solved Problem 2: làm mượt mũ có xu hướng và hồi quy <a class="pg" href="Chase__Robert_2020_OSCM-McGraw-Hill.pdf#page=1039">Sách p.1039–1040</a></summary>
+    <p>Làm mượt có xu hướng: dự báo kỳ đầu 797, xu hướng T = 49,7, FIT tháng 5 ≈ 846,7.</p>
+    <p>Hồi quy: độ dốc 29, hệ số chặn 685, dự báo tháng 5 là 830.</p>
+    <p>Hai cách gần nhau, nhưng làm mượt có xu hướng phản ứng tốt hơn với thay đổi gần đây.</p>
+  </details>
+  <details><summary>Solved Problem 3: hồi quy và chỉ số mùa vụ theo quý <a class="pg" href="Chase__Robert_2020_OSCM-McGraw-Hill.pdf#page=1040">Sách p.1040–1041</a></summary>
+    <p>Hồi quy: a = 361,0 và b = 70,67. Chỉ số mùa vụ thô: Q1 0,639; Q2 1,022; Q3 1,468; Q4 0,861. Tổng ≈ 3,99, chuẩn hóa về 4 thì gần như giữ nguyên.</p>
+    <p>Dự báo năm thứ ba: khoảng 637, 1.091, 1.671 và 1.041.</p>
+  </details>
+  <details><summary>Solved Problem 4: đo sai số <a class="pg" href="Chase__Robert_2020_OSCM-McGraw-Hill.pdf#page=1041">Sách p.1041–1042</a></summary>
+    <p>Sai số theo thứ tự: 40, −80, 30, −45, −60, 60.</p>
+    <ul>
+      <li>MAD = (40 + 80 + 30 + 45 + 60 + 60) / 6 = <b>52,5</b>.</li>
+      <li>RSFE = 40 − 80 + 30 − 45 − 60 + 60 = <b>−55</b>.</li>
+      <li>Tracking signal = −55 / 52,5 ≈ <b>−1,05</b>: dự báo hơi cao nhưng trong ngưỡng.</li>
+      <li>MAPE ≈ <b>6,5%</b>.</li>
+    </ul>
+  </details>
+  <details><summary>Analytics: Starbucks <a class="pg" href="Chase__Robert_2020_OSCM-McGraw-Hill.pdf#page=1052">Sách p.1052–1053</a></summary>
+    <p>Phần này cần số liệu tài chính và chưa giải ở đây. Hãy đọc trực tiếp trong sách.</p>
+  </details>
+</section>
+
+<section class="tab" id="tc" style="--accent:#1B3A5C">
+  <h2>Máy tính</h2>
+  <div class="grid">
+    <div class="card acc" style="--accent:#27AE60">
+      <h3>Kanban</h3>
+      <label>Nhu cầu mỗi ngày (D)<input id="kD" type="number" value="12"></label>
+      <label>Thời gian chờ (L, ngày)<input id="kL" type="number" value="1"></label>
+      <label>Tồn an toàn (S, ví dụ 2 = 200%)<input id="kS" type="number" step="0.1" value="2"></label>
+      <label>Số lượng mỗi thùng (C)<input id="kC" type="number" value="6"></label>
+      <div class="out" id="kOut"></div>
+    </div>
+    <div class="card acc" style="--accent:#E67E22">
+      <h3>Điểm hòa vốn</h3>
+      <label>Chi phí cố định<input id="bF" type="number" value="10000"></label>
+      <label>Giá bán mỗi đơn vị<input id="bP" type="number" value="20"></label>
+      <label>Biến phí mỗi đơn vị<input id="bV" type="number" value="12"></label>
+      <div class="out" id="bOut"></div>
+    </div>
+    <div class="card acc" style="--accent:#27AE60">
+      <h3>Takt time</h3>
+      <label>Thời gian làm việc (phút mỗi ca)<input id="tT" type="number" value="480"></label>
+      <label>Nhu cầu mỗi ca (chiếc)<input id="tD" type="number" value="7"></label>
+      <div class="out" id="tOut"></div>
+    </div>
+    <div class="card acc" style="--accent:#2980B9">
+      <h3>Dự báo và sai số</h3>
+      <label>Dữ liệu quá khứ (cách nhau bằng dấu phẩy)<input id="fD" type="text" value="820,790,860,840,870,900"></label>
+      <label>Phương pháp
+        <select id="fM">
+          <option value="sma">Trung bình động đơn giản</option>
+          <option value="ses">Làm mượt mũ đơn</option>
+        </select>
+      </label>
+      <label>Số kỳ n (SMA) hoặc α (SES, ví dụ 0,2)<input id="fP" type="number" step="0.05" value="3"></label>
+      <div class="out" id="fOut"></div>
+    </div>
+  </div>
+  <p class="note">Kết quả tự cập nhật khi bạn đổi số.</p>
+</section>
+
+<section class="tab" id="tq" style="--accent:#8E44AD">
+  <h2>Tự kiểm tra</h2>
+  <div class="card quiz acc" id="quiz"></div>
+  <button class="act" id="qSubmit">Nộp bài</button>
+  <div class="out" id="qScore" style="display:none"></div>
+</section>
+
+<section class="tab" id="tk" style="--accent:#27AE60">
+  <h2>Checklist trước khi thi</h2>
+  <div class="card check acc" id="chk"></div>
+  <div class="prog"><div id="bar"></div></div>
+  <p class="note" id="pTxt"></p>
+</section>
+
+</main>
+
+<script>
+const btns=document.querySelectorAll('#nav button');
+function show(id){
+  document.querySelectorAll('section.tab').forEach(s=>s.classList.toggle('on',s.id===id));
+  btns.forEach(b=>b.classList.toggle('on',b.dataset.t===id));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+btns.forEach(b=>b.addEventListener('click',()=>show(b.dataset.t)));
+
+const $=i=>document.getElementById(i);
+const num=i=>parseFloat($(i).value);
+function calcK(){
+  const D=num('kD'),L=num('kL'),S=num('kS'),C=num('kC');
+  if([D,L,S,C].some(isNaN)||C<=0){$('kOut').textContent='Nhập số hợp lệ (C > 0).';return;}
+  const raw=D*L*(1+S)/C,k=Math.ceil(raw);
+  $('kOut').innerHTML=`k = ${D} × ${L} × (1 + ${S}) / ${C} = ${raw.toFixed(2)} → <b>${k} thẻ kanban</b> (làm tròn lên)`;
+}
+function calcB(){
+  const F=num('bF'),P=num('bP'),V=num('bV');
+  if(!(P>V)){$('bOut').textContent='Giá phải lớn hơn biến phí, nếu không sẽ không bao giờ hòa vốn.';return;}
+  const q=F/(P-V);
+  $('bOut').innerHTML=`Điểm hòa vốn = ${F} / (${P} − ${V}) = <b>${q.toFixed(1)} đơn vị</b> (làm tròn lên: ${Math.ceil(q)})`;
+}
+function calcT(){
+  const T=num('tT'),D=num('tD');
+  if(!(D>0)){$('tOut').textContent='Nhu cầu phải lớn hơn 0.';return;}
+  $('tOut').innerHTML=`Takt = ${T} / ${D} = <b>${(T/D).toFixed(1)} phút mỗi chiếc</b>`;
+}
+function calcF(){
+  const A=$('fD').value.split(',').map(x=>parseFloat(x.trim())).filter(x=>!isNaN(x));
+  const m=$('fM').value,p=num('fP');
+  if(A.length<2||isNaN(p)){$('fOut').textContent='Nhập ít nhất 2 số và tham số hợp lệ.';return;}
+  let F=[],next;
+  if(m==='sma'){
+    const n=Math.max(1,Math.round(p));
+    for(let t=0;t<A.length;t++) F[t]=t>=n?A.slice(t-n,t).reduce((a,b)=>a+b,0)/n:null;
+    next=A.slice(-n).reduce((a,b)=>a+b,0)/n;
+  }else{
+    const a=p;F[0]=A[0];
+    for(let t=1;t<A.length;t++) F[t]=F[t-1]+a*(A[t-1]-F[t-1]);
+    next=F[A.length-1]+a*(A[A.length-1]-F[A.length-1]);
+  }
+  const errs=[];
+  for(let t=0;t<A.length;t++) if(F[t]!=null) errs.push(A[t]-F[t]);
+  const rsfe=errs.reduce((a,b)=>a+b,0),mad=errs.reduce((a,b)=>a+Math.abs(b),0)/errs.length;
+  const ts=mad?rsfe/mad:0;
+  $('fOut').innerHTML=`Dự báo kỳ tiếp theo: <b>${next.toFixed(1)}</b><br>MAD = ${mad.toFixed(2)} · RSFE = ${rsfe.toFixed(2)} · Tracking signal = ${ts.toFixed(2)}<br><span class="note">Tracking signal ngoài khoảng ±4 hoặc ±6 cho thấy dự báo lệch có hệ thống.</span>`;
+}
+['kD','kL','kS','kC'].forEach(i=>$(i).addEventListener('input',calcK));
+['bF','bP','bV'].forEach(i=>$(i).addEventListener('input',calcB));
+['tT','tD'].forEach(i=>$(i).addEventListener('input',calcT));
+['fD','fM','fP'].forEach(i=>$(i).addEventListener('input',calcF));
+calcK();calcB();calcT();calcF();
+
+const Q=[
+ {q:'Hiệu quả (efficiency) nghĩa là gì?',o:['Làm đúng việc','Làm đúng cách','Làm nhanh nhất','Giảm chi phí bằng mọi giá'],a:1,e:'Hiệu quả là làm đúng cách; hiệu lực mới là làm đúng việc.'},
+ {q:'Trong SCOR, quy trình nào gồm mua nguyên liệu?',o:['Plan','Source','Make','Return'],a:1,e:'Source là quy trình mua và quản lý nguồn cung.'},
+ {q:'Điểm hòa vốn với F = 10.000, P = 20, V = 12 là bao nhiêu?',o:['500','1.250','2.500','833'],a:1,e:'10.000 / (20 − 12) = 1.250.'},
+ {q:'Kanban với D = 12, L = 1, S = 2, C = 6 cho bao nhiêu thẻ?',o:['4','6','12','2'],a:1,e:'12 × 1 × 3 / 6 = 6.'},
+ {q:'RSFE = −55 và MAD = 52,5 thì tracking signal và ý nghĩa thế nào?',o:['Khoảng −1,05: dự báo hơi cao, vẫn trong ngưỡng','Dự báo thấp rất nhiều','Sai số bằng 0','Không tính được'],a:0,e:'Giá trị khoảng −1,05 nên dự báo hơi cao nhưng chưa vượt ngưỡng.'},
+ {q:'Hiệu ứng roi da (bullwhip) là gì?',o:['Đơn hàng dao động mạnh hơn khi đi ngược về nhà sản xuất','Giá nguyên liệu tăng đột ngột','Khách hàng hủy đơn','Vận chuyển chậm hơn'],a:0,e:'Dao động đơn hàng khuếch đại dần khi đi ngược chuỗi.'},
+ {q:'Nút thắt (bottleneck) quyết định điều gì?',o:['Công suất của cả dây chuyền','Giá bán sản phẩm','Số nhân viên','Chi phí quảng cáo'],a:0,e:'Công đoạn chậm nhất giới hạn công suất cả dây chuyền.'}
+];
+$('quiz').innerHTML=Q.map((x,i)=>`<div class="q">${i+1}. ${x.q}</div>`+x.o.map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}">${o}</label>`).join('')+`<div class="res" id="r${i}"></div>`).join('');
+$('qSubmit').addEventListener('click',()=>{
+  let s=0;
+  Q.forEach((x,i)=>{
+    const sel=document.querySelector(`input[name="q${i}"]:checked`),r=$('r'+i);
+    const ok=sel&&+sel.value===x.a;if(ok)s++;
+    r.className='res '+(ok?'ok':'bad');
+    r.textContent=(ok?'Đúng. ':(sel?'Chưa đúng. ':'Chưa chọn. '))+x.e;
+  });
+  const b=$('qScore');b.style.display='block';
+  b.innerHTML=`Điểm: <b>${s}/${Q.length}</b>${s===Q.length?' 🎉 Xuất sắc!':''}`;
+});
+
+const items=[
+ 'Vẽ được SCOR và nêu ví dụ cho từng phần',
+ 'Tính được năng suất từng phần và tổng hợp',
+ 'Tính được điểm hòa vốn và biết khi nào nên làm hay mua',
+ 'Xác định được nút thắt và tính công suất theo nút thắt',
+ 'Phân biệt dịch vụ tiếp xúc cao và thấp, quản lý biến thiên do khách hàng',
+ 'Nêu được 7 lãng phí, tính được kanban, và vẽ được VSM',
+ 'Giải thích được hiệu ứng roi da và cách giảm',
+ 'Tính được TCO và chi phí gộp container',
+ 'Làm được ít nhất 4 bài dự báo: SMA, SES, Holt, hồi quy, mùa vụ, và đo sai số',
+ 'Đọc lại các case: Timbuk2, CBF, South Beach, Quality Parts, Pro Fishing, Grainger'
+];
+let saved={};
+try{saved=JSON.parse(localStorage.getItem('oscm-chk')||'{}')}catch(e){}
+$('chk').innerHTML=items.map((t,i)=>`<label><input type="checkbox" id="c${i}" ${saved[i]?'checked':''}>${t}</label>`).join('');
+function upd(){
+  let n=0;
+  items.forEach((_,i)=>{const c=$('c'+i);c.parentElement.classList.toggle('done',c.checked);if(c.checked)n++;});
+  $('bar').style.width=(n/items.length*100)+'%';
+  $('pTxt').textContent=`Đã hoàn thành ${n}/${items.length} mục.`+(n===items.length?' Sẵn sàng thi! 🎯':'');
+}
+$('chk').addEventListener('change',()=>{
+  const st={};items.forEach((_,i)=>st[i]=$('c'+i).checked);
+  try{localStorage.setItem('oscm-chk',JSON.stringify(st))}catch(e){}
+  upd();
+});
+upd();
+</script>
+</body>
+</html>
