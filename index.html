@@ -87,6 +87,12 @@ button.act{background:linear-gradient(120deg,var(--navy),var(--c18));color:#fff;
 .stat:nth-child(3){background:linear-gradient(135deg,#43E97B,#38F9D7);box-shadow:0 6px 16px rgba(56,249,215,.3)}
 .stat:nth-child(4){background:linear-gradient(135deg,#FA709A,#FEE140);box-shadow:0 6px 16px rgba(250,112,154,.3)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.case{background:#fff;border-radius:14px;padding:14px 18px;margin:10px 0;border-top:6px solid var(--c,var(--navy));box-shadow:0 3px 10px rgba(27,58,92,.08)}
+.case h3{margin:0 0 6px;color:var(--c,var(--navy))}
+.case h4{margin:12px 0 4px;color:var(--navy);font-size:15px}
+.ch{margin:18px 0 6px;padding:10px 14px;border-radius:12px;color:#fff;font-size:18px;font-weight:700}
+.warn{background:#FFF8E1;border-left:4px solid #F1C40F;padding:8px 12px;border-radius:8px;font-size:14px;margin:8px 0}
 </style>
 </head>
 <body>
@@ -104,6 +110,7 @@ button.act{background:linear-gradient(120deg,var(--navy),var(--c18));color:#fff;
   <button data-t="t14" data-c="c14">Ch14</button>
   <button data-t="t16" data-c="c16">Ch16</button>
   <button data-t="t18" data-c="c18">Ch18</button>
+  <button data-t="tcase" style="border-color:#E17055;color:#E17055">Phân tích case</button>
   <button data-t="tc">Máy tính</button>
   <button data-t="tq">Tự kiểm tra</button>
   <button data-t="tk">Checklist</button>
@@ -383,6 +390,140 @@ button.act{background:linear-gradient(120deg,var(--navy),var(--c18));color:#fff;
   <details><summary>Analytics: Starbucks <a class="pg" href="Chase__Robert_2020_OSCM-McGraw-Hill.pdf#page=1052">Sách p.1052–1053</a></summary>
     <p>Phần này cần số liệu tài chính và chưa giải ở đây. Hãy đọc trực tiếp trong sách.</p>
   </details>
+</section>
+
+<section class="tab" id="tcase" style="--accent:#E17055">
+  <h2>Phân tích case theo chương</h2>
+
+
+<div class="warn">Sách chỉ có 1 case cho hầu hết chương. Chương 14 có 3 case, nên có đủ 2 case. Các chương còn lại được ghép với bài tập cùng chương (Goodparts, Grainger...). Phần Starbucks, Wall Street và South Beach chỉ nêu cách làm, chưa có đáp số đầy đủ.</div>
+
+<div class="ch" style="background:#2E6B9E">Chương 2 · Chiến lược và tiêu chí cạnh tranh</div>
+<div class="case" style="--c:#2E6B9E">
+  <h3>Case: The Tao of Timbuk2 <a class="pg" href="Chase__Robert_2020_OSCM-McGraw-Hill.pdf#page=136">Sách p.136–139</a></h3>
+  <h4>Tình huống</h4>
+  <p>Timbuk2 làm túi theo đơn đặt trên mạng ở San Francisco, giao trong vài tuần. Một phần sản phẩm mới (túi laptop) được sản xuất ở Trung Quốc. Khách hàng lâu năm lo ngại về chất lượng và việc rời San Francisco.</p>
+  <h4>Áp dụng khung chương 2</h4>
+  <ul>
+    <li><b>Hai nhóm sản phẩm, hai bộ tiêu chí:</b> túi đặt theo đơn cạnh tranh bằng <b>tùy biến</b> và <b>độ bền</b>. Túi laptop cạnh tranh bằng <b>chi phí</b> và <b>tính năng với giá hợp lý</b>. Đây là hai tiêu chí quyết định khác nhau, nên một chiến lược sản xuất không phù hợp cho cả hai.</li>
+    <li><b>Thời gian giao:</b> ban đầu Timbuk2 chú trọng giao nhanh trong 2 ngày, nhưng khách hàng về sau không coi trọng tốc độ đó. Đây là ví dụ tiêu chí quyết định đã thay đổi theo thời gian.</li>
+  </ul>
+  <h4>So sánh hai dây chuyền (câu 2 của sách)</h4>
+  <table>
+    <tr><th>Tiêu chí</th><th>San Francisco (túi đặt theo đơn)</th><th>Trung Quốc (túi laptop)</th></tr>
+    <tr><td>Sản lượng</td><td>Thấp, theo từng đơn</td><td>Cao hơn, làm theo lô</td></tr>
+    <tr><td>Kỹ năng lao động</td><td>Thợ cắt và may có tay nghề, khoảng 25 người</td><td>Thợ lành nghề nhưng quy trình đã chuẩn hóa</td></tr>
+    <tr><td>Tự động hóa</td><td>Vừa phải</td><td>Nhiều máy chuyên dụng đắt tiền</td></tr>
+    <tr><td>Tồn kho nguyên vật liệu và thành phẩm</td><td>Thấp, sản xuất theo đơn</td><td>Cao hơn, do vận chuyển dài</td></tr>
+  </table>
+  <h4>Chi phí ngoài giá sản xuất (câu 3)</h4>
+  <p>Ngoài chi phí sản xuất, Timbuk2 cần tính: vận chuyển đường dài, thuế và thủ tục hải quan, tồn kho trên đường đi, chi phí chuyến thăm nhà máy 4–8 tuần một lần, rủi ro chất lượng, tỷ giá, và rủi ro thương hiệu với khách hàng trung thành.</p>
+  <h4>Kết luận</h4>
+  <p>Phần túi đặt theo đơn nên giữ ở San Francisco vì tiêu chí quyết định là tùy biến. Phần túi laptop có thể chuyển sang Trung Quốc nếu tổng chi phí (TCO) thấp hơn, nhưng cần kiểm soát chất lượng chặt.</p>
+</div>
+
+<div class="ch" style="background:#E67E22">Chương 7 · Quy trình sản xuất</div>
+<div class="case" style="--c:#E67E22">
+  <h3>Case: Circuit Board Fabricators (CBF) <a class="pg" href="Chase__Robert_2020_OSCM-McGraw-Hill.pdf#page=412">Sách p.412–416</a></h3>
+  <h4>Tình huống</h4>
+  <p>CBF làm bo mạch in theo đơn, mỗi đơn khoảng 60 bản. Để bù hao hụt, công ty luôn bắt đầu 75 bản (tăng 25%). Khoảng 15% bị loại khi kiểm tra sớm, và thêm 5% bị loại ở bài kiểm tra cuối.</p>
+  <h4>Áp dụng khung chương 7</h4>
+  <ul>
+    <li><b>Nút thắt:</b> làm sạch và phủ là công đoạn chậm nhất, chạy khoảng 900 bản mỗi ngày. Công suất của cả xưởng bị giới hạn ở đây.</li>
+    <li><b>Hiệu suất:</b> 900 × 0,85 × 0,95 ≈ 727 bản tốt mỗi ngày.</li>
+    <li><b>Để có 1.000 bản tốt:</b> cần khoảng 1.238 bản đầu vào mỗi ngày. Kiểm tra cuối chỉ cho khoảng 1.181, nên mục tiêu này không đạt được nếu không mở rộng nút thắt.</li>
+    <li><b>Điểm yếu khác:</b> công đoạn expose cần người trông 100% thời gian, và kiểm tra cần hai người. Đây là nguồn nghẽn nhân lực.</li>
+  </ul>
+  <h4>Đề xuất</h4>
+  <ol>
+    <li>Ưu tiên tăng công suất nút thắt (làm sạch và phủ) trước, ví dụ thêm máy hoặc ca làm.</li>
+    <li>Giảm tỷ lệ loại 15% ở khâu kiểm tra bằng cách kiểm soát chất lượng sớm hơn (poka-yoke, kiểm tra từng bước).</li>
+    <li>Không tăng đầu vào thêm 25% cố định; điều chỉnh theo tỷ lệ lỗi thực tế để tránh lãng phí nguyên liệu.</li>
+  </ol>
+  <h4>Case phụ: Goodparts (câu 15) <a class="pg" href="Chase__Robert_2020_OSCM-McGraw-Hill.pdf#page=410">Sách p.410</a></h4>
+  <p>Cùng logic: tìm công đoạn có công suất thấp nhất để xác định nút thắt. Kết quả: dây chuyền 1 giới hạn ở 5.600 chiếc/tuần, khoan giới hạn ở 8.000, và lắp ráp cuối giới hạn ở 9.600. Tăng công suất phải bắt đầu từ công đoạn chậm nhất.</p>
+</div>
+
+<div class="ch" style="background:#8E44AD">Chương 9 · Quản lý dịch vụ</div>
+<div class="case" style="--c:#8E44AD">
+  <h3>Case: South Beach Pizza <a class="pg" href="Chase__Robert_2020_OSCM-McGraw-Hill.pdf#page=528">Sách p.528–531</a></h3>
+  <h4>Tình huống</h4>
+  <p>Nhà hàng pizza muốn thêm dịch vụ giao hàng. Bài tập chia làm hai phần: bạn đóng vai khách hàng để liệt kê thuộc tính cần có, rồi đóng vai quản lý để chuyển các nhu cầu đó thành yêu cầu thiết kế quy trình.</p>
+  <h4>Áp dụng khung chương 9</h4>
+  <ul>
+    <li><b>Bước 1, nhu cầu khách hàng:</b> giao đúng giờ, pizza còn nóng, đúng đơn, dễ đặt hàng, và có cách xử lý khi có sự cố. Đây là các yếu tố đem lại sự hài lòng.</li>
+    <li><b>Bước 2, dịch vụ khác biệt:</b> thông báo tiến độ đơn, ưu đãi khi giao trễ. Đây là điểm tạo lợi thế.</li>
+    <li><b>Bước 3, thiết kế quy trình:</b> dùng bản thiết kế dịch vụ để vẽ các bước khách thấy được (nhận đơn, làm bánh, giao) và các bước hậu trường (chuẩn bị nguyên liệu, điều phối xe). Đường nhìn thấy nằm giữa hai nhóm này.</li>
+    <li><b>Biến thiên do khách hàng:</b> khách nhập sai địa chỉ, đổi món phút chót, gọi nhiều lần. Dùng poka-yoke (ví dụ: xác nhận địa chỉ trên màn hình) để giảm lỗi ngay từ đầu.</li>
+  </ul>
+  <h4>Kết luận</h4>
+  <p>Điểm nghẽn thường nằm ở điều phối xe và thời gian chờ. Đo thời gian từ lúc nhận đơn đến lúc giao để kiểm tra mục tiêu.</p>
+  <div class="warn" style="margin-top:8px">Phần thảo luận trong sách (câu hỏi cụ thể) chưa đọc đầy đủ, nên đây là hướng tiếp cận chứ chưa phải đáp án đầy đủ.</div>
+</div>
+
+<div class="ch" style="background:#27AE60">Chương 14 · Chuỗi cung ứng tinh gọn</div>
+<div class="case" style="--c:#27AE60">
+  <h3>Case 1: Quality Parts Company <a class="pg" href="Chase__Robert_2020_OSCM-McGraw-Hill.pdf#page=873">Sách p.873–875</a></h3>
+  <h4>Tình huống</h4>
+  <p>Xưởng làm gizmo, có ba model, model Z phải phay đầu tiên. Phế phẩm khoảng 10% mỗi công đoạn, lô sản xuất 100–300 chiếc, và chuyển đổi (setup) mất 30–60 phút.</p>
+  <h4>Áp dụng khung chương 14</h4>
+  <ul>
+    <li><b>Takt:</b> 150 chiếc/tháng ÷ 21 ngày ≈ 7,1 chiếc/ngày. Ca 480 phút cho takt ≈ 68 phút/chiếc. Các công đoạn đều dưới takt, nên dây chuyền theo nhịp là đủ.</li>
+    <li><b>Lãng phí chính:</b> lô lớn gây tồn kho, setup lâu làm người ta phải chạy lô lớn. Đây là vòng lặp lãng phí.</li>
+    <li><b>Đề xuất:</b> giảm lô xuống 20–30 chiếc (SMED để rút ngắn setup), nối các trạm bằng kanban, kiểm tra ngay tại trạm.</li>
+  </ul>
+  <h4>Tránh các đề xuất sai</h4>
+  <p>Đặt hàng tự động để giữ skid đầy, thêm kiểm tra viên ở cuối, và giữ máy luôn bật đều là các cách làm ngược với lean vì chúng tạo tồn kho và lãng phí.</p>
+</div>
+<div class="case" style="--c:#27AE60">
+  <h3>Case 2: Pro Fishing Boats <a class="pg" href="Chase__Robert_2020_OSCM-McGraw-Hill.pdf#page=878">Sách p.878–881</a></h3>
+  <h4>Tình huống</h4>
+  <p>Pro Fishing có hai nhà máy ở Mỹ. Linh kiện nhập từ Trung Quốc gây dừng dây chuyền, nên công ty đặt tồn kho 6 tuần cho linh kiện nhập khẩu.</p>
+  <h4>Áp dụng khung chương 14</h4>
+  <ul>
+    <li><b>Hành trình linh kiện:</b> khoảng 44,5 ngày, chưa tính tồn kho. Thêm 9 tuần thành phẩm ở nhà cung cấp và 6 tuần ở kho Pro Fishing, tổng gần 150 ngày.</li>
+    <li><b>Vấn đề lean:</b> tồn kho lớn che giấu vấn đề. Thông tin đi chậm (đặt hàng bằng fax, dự báo 90–60–30 ngày), nên nhà cung cấp phản ứng chậm.</li>
+    <li><b>Cơ hội:</b> chia sẻ nhu cầu với nhà cung cấp, đặt hàng điện tử, rút ngắn thời gian cảng và hải quan, và thay tồn kho đồng loạt bằng đệm có chọn lọc theo rủi ro.</li>
+  </ul>
+  <h4>Kết luận</h4>
+  <p>Tồn kho 6 tuần chỉ giảm rủi ro ngắn hạn. Gốc vấn đề là thông tin và dự báo, nên cần xử lý ở đó trước khi giảm tồn kho.</p>
+</div>
+<div class="case" style="--c:#27AE60">
+  <h3>Ví dụ phụ: Value Stream Mapping <a class="pg" href="Chase__Robert_2020_OSCM-McGraw-Hill.pdf#page=877">Sách p.877–878</a></h3>
+  <p>Bản đồ hiện tại có lead time 4,5 ngày, theo lô và đẩy. Bản đồ tương lai có lead time 0,25 ngày nhờ dòng liên tục và kéo. Câu hỏi trong sách: bỏ hàng chờ có điểm yếu gì (không còn đệm khi máy hỏng), công nhân phản ứng ra sao, và làm sao giữ họ bận rộn (đào tạo đa kỹ năng, bảo trì, 5S).</p>
+</div>
+
+<div class="ch" style="background:#C0392B">Chương 16 · Tìm nguồn cung ứng</div>
+<div class="case" style="--c:#C0392B">
+  <h3>Analytics: Grainger (chi phí gộp hàng) <a class="pg" href="Chase__Robert_2020_OSCM-McGraw-Hill.pdf#page=971">Sách p.971–975</a></h3>
+  <h4>Tình huống</h4>
+  <p>Grainger nhập hàng từ Trung Quốc và Đài Loan về Mỹ, gồm 190.000 CBM mỗi năm. Hàng gom qua trung tâm ở Trung Quốc hoặc đi thẳng bằng container.</p>
+  <h4>Áp dụng khung chương 16</h4>
+  <ul>
+    <li><b>TCO:</b> không chỉ tính cước, mà còn cộng cố định trung tâm gom, biến phí xử lý và tỷ lệ đầy container.</li>
+    <li><b>Kết quả:</b> chi phí hiện tại ≈ 2.594.600 USD (≈ 13,66/CBM). Gộp về một trung tâm ở Thượng Hải ≈ 2.087.600 USD, tiết kiệm ≈ 507.000 (≈ 19,5%).</li>
+    <li><b>Rủi ro:</b> phụ thuộc một đầu mối, giả định container đầy 96%, khối lượng tăng 15%/năm.</li>
+  </ul>
+  <h4>Kết luận</h4>
+  <p>Gộp hàng có lợi về chi phí, nhưng nên triển khai theo giai đoạn và có phương án dự phòng.</p>
+</div>
+
+<div class="ch" style="background:#2980B9">Chương 18 · Dự báo</div>
+<div class="case" style="--c:#2980B9">
+  <h3>Analytics: Starbucks (dự báo nhu cầu) <a class="pg" href="Chase__Robert_2020_OSCM-McGraw-Hill.pdf#page=1052">Sách p.1052–1053</a></h3>
+  <h4>Tình huống</h4>
+  <p>Một mặt hàng ấm pha cà phê được phân phối qua năm trung tâm ở Mỹ. Bảng cho nhu cầu 13 tuần của từng khu vực (Atlanta, Boston, Chicago, Dallas, LA). Công ty chọn giữa trung bình động đơn giản và làm mượt mũ.</p>
+  <h4>Cách làm</h4>
+  <ol>
+    <li>Chạy SMA với 5 tuần và 3 tuần quá khứ cho từng khu vực, rồi tính dự báo cho 13 tuần.</li>
+    <li>So sánh bằng MAD, MAPE và tracking signal tính trên cả 13 tuần.</li>
+    <li>Làm mượt mũ với một giá trị α, rồi so sánh tương tự.</li>
+    <li>Chọn mô hình có sai số nhỏ và tracking signal nằm trong ngưỡng ±4 hoặc ±6.</li>
+  </ol>
+  <div class="warn">Mình chưa tính đáp số cho phần này. Bạn tự tính theo bảng hoặc nhờ mình tính tiếp.</div>
+</div>
+
+
 </section>
 
 <section class="tab" id="tc" style="--accent:#1B3A5C">
