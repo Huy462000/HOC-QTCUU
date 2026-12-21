@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tour trekking và cắm trại Việt Nam | Trekaholic</title>
+  <meta name="description" content="Tìm tour trekking, cắm trại hợp thể lực với thông số cung đường rõ ràng và số chỗ trống theo từng đợt.">
+  <link rel="stylesheet" href="assets/lib/bootstrap.min.css?v=1797822964">
+  <link rel="stylesheet" href="assets/lib/bootstrap-icons.min.css?v=1797822965">
+  <link rel="stylesheet" href="assets/css/app.css?v=1797823355">
+</head>
+<body>
+<a class="skip-link" href="#main">Đến nội dung chính</a>
+<header class="site-header">
+  <nav class="navbar navbar-expand-lg container" aria-label="Menu chính">
+    <a class="brand" href="index.html"><span class="brand-mark"><i class="bi bi-triangle-fill" aria-hidden="true"></i></span>Trekaholic</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu" aria-controls="mainMenu" aria-expanded="false" aria-label="Mở menu">
+      <i class="bi bi-list" aria-hidden="true"></i>
+    </button>
+    <div class="collapse navbar-collapse" id="mainMenu">
+      <ul class="navbar-nav mx-auto">
+        <li><a class="nav-link" href="index.html" aria-current="page">Trang chủ</a></li>
+        <li><a class="nav-link" href="tours.html">Danh sách tour</a></li>
+        <li><a class="nav-link" href="index.html#lich-khoi-hanh">Lịch khởi hành</a></li>
+        <li><a class="nav-link" href="index.html#chon-tour">Chọn tour hợp sức</a></li>
+      </ul>
+      <a class="btn btn-primary" href="tours.html">Đặt tour</a>
+    </div>
+  </nav>
+</header>
+<main id="main">
+<section class="hero hero-home">
+  <img class="hero-image" src="assets/images/sunset-camp-1600.webp" alt="" width="1600" height="900" fetchpriority="high">
+  <div class="container hero-content">
+    <h1>Chọn cung đường hợp sức, đi chuyến đáng nhớ</h1>
+    <p class="hero-lead">Tour trekking và cắm trại khắp ba miền. Xem trước quãng đường, độ cao và số chỗ trống của từng đợt.</p>
+  </div>
+</section>
+<div class="container">
+  <form class="hero-search" action="tours.html" method="get" role="search">
+    <div>
+      <label for="homeKeyword">Bạn muốn đi đâu?</label>
+      <input class="form-control" id="homeKeyword" name="q" maxlength="100" placeholder="Ví dụ: Tà Xùa, Lâm Đồng">
+    </div>
+    <div>
+      <label for="homeLevel">Độ khó</label>
+      <select class="form-select" id="homeLevel" name="level[]">
+        <option value="">Tất cả</option>
+        <option value="easy">Dễ</option><option value="medium">Trung bình</option><option value="hard">Khó</option>      </select>
+    </div>
+    <div>
+      <label for="homeFrom">Khởi hành từ ngày</label>
+      <input class="form-control" id="homeFrom" type="date" name="from" min="2026-12-21">
+    </div>
+    <button class="btn btn-primary" type="submit"><i class="bi bi-search" aria-hidden="true"></i> Tìm tour</button>
+  </form>
+</div>
+
+<section class="section">
+  <div class="container">
+    <div class="section-heading">
+      <div><p class="eyebrow">Tour nổi bật</p><h2>Bắt đầu từ những cung đường này</h2></div>
+      <a class="text-link" href="tours.html">Xem tất cả tour <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+    </div>
+    <div class="tour-grid">
+      <article class="tour-card">
+  <div class="tour-card-image">
+    <img src="assets/images/highland-800.webp" alt="Ảnh minh họa tour Fansipan cung Sín Chải" width="800" height="540" loading="lazy">
+    <span class="level level-hard">Khó</span>
+  </div>
+  <div class="tour-card-body">
+    <p class="tour-card-place"><i class="bi bi-geo-alt" aria-hidden="true"></i> Lào Cai</p>
+    <h3><a class="stretched-link" href="tour-fansipan-sin-chai-3n2d.html">Fansipan cung Sín Chải</a></h3>
+    <p class="tour-card-meta">3 ngày 2 đêm · 22 km · cao 1.900 m</p>
+    <p class="tour-card-price">Từ <strong>3.390.000đ</strong> / người</p>
+  </div>
+</article>
+<article class="tour-card">
+  <div class="tour-card-image">
+    <img src="assets/images/ridge-800.webp" alt="Ảnh minh họa tour Tà Xùa săn mây" width="800" height="540" loading="lazy">
+    <span class="level level-medium">Trung bình</span>
+  </div>
+  <div class="tour-card-body">
+    <p class="tour-card-place"><i class="bi bi-geo-alt" aria-hidden="true"></i> Sơn La</p>
+    <h3><a class="stretched-link" href="tour-ta-xua-san-may-2n1d.html">Tà Xùa săn mây</a></h3>
+    <p class="tour-card-meta">2 ngày 1 đêm · 16 km · cao 1.100 m</p>
+    <p class="tour-card-price">Từ <strong>1.590.000đ</strong> / người</p>
+  </div>
+</article>
+<article class="tour-card">
+  <div class="tour-card-image">
+    <img src="assets/images/beach-800.webp" alt="Ảnh minh họa tour Mũi Đôi – cực Đông" width="800" height="540" loading="lazy">
+    <span class="level level-medium">Trung bình</span>
+  </div>
+  <div class="tour-card-body">
+    <p class="tour-card-place"><i class="bi bi-geo-alt" aria-hidden="true"></i> Khánh Hòa</p>
+    <h3><a class="stretched-link" href="tour-mui-doi-cuc-dong-2n1d.html">Mũi Đôi – cực Đông</a></h3>
+    <p class="tour-card-meta">2 ngày 1 đêm · 18 km · cao 600 m</p>
+    <p class="tour-card-price">Từ <strong>1.390.000đ</strong> / người</p>
+  </div>
+</article>
+<article class="tour-card">
+  <div class="tour-card-image">
+    <img src="assets/images/waterfall-800.webp" alt="Ảnh minh họa tour Rừng Bạch Mã" width="800" height="540" loading="lazy">
+    <span class="level level-medium">Trung bình</span>
+  </div>
+  <div class="tour-card-body">
+    <p class="tour-card-place"><i class="bi bi-geo-alt" aria-hidden="true"></i> Huế</p>
+    <h3><a class="stretched-link" href="tour-bach-ma-2n1d.html">Rừng Bạch Mã</a></h3>
+    <p class="tour-card-meta">2 ngày 1 đêm · 14 km · cao 850 m</p>
+    <p class="tour-card-price">Từ <strong>1.450.000đ</strong> / người</p>
+  </div>
+</article>
+<article class="tour-card">
+  <div class="tour-card-image">
+    <img src="assets/images/lake-camp-800.webp" alt="Ảnh minh họa tour Cắm trại hồ Dầu Tiếng" width="800" height="540" loading="lazy">
+    <span class="level level-easy">Dễ</span>
+  </div>
+  <div class="tour-card-body">
+    <p class="tour-card-place"><i class="bi bi-geo-alt" aria-hidden="true"></i> Tây Ninh</p>
+    <h3><a class="stretched-link" href="tour-ho-dau-tieng-2n1d.html">Cắm trại hồ Dầu Tiếng</a></h3>
+    <p class="tour-card-meta">2 ngày 1 đêm · 4 km · cao 50 m</p>
+    <p class="tour-card-price">Từ <strong>690.000đ</strong> / người</p>
+  </div>
+</article>
+<article class="tour-card">
+  <div class="tour-card-image">
+    <img src="assets/images/terraces-800.webp" alt="Ảnh minh họa tour Tả Van – đường ruộng bậc thang" width="800" height="540" loading="lazy">
+    <span class="level level-easy">Dễ</span>
+  </div>
+  <div class="tour-card-body">
+    <p class="tour-card-place"><i class="bi bi-geo-alt" aria-hidden="true"></i> Lào Cai</p>
+    <h3><a class="stretched-link" href="tour-ta-van-ruong-bac-thang-1n.html">Tả Van – đường ruộng bậc thang</a></h3>
+    <p class="tour-card-meta">1 ngày · 9 km · cao 350 m</p>
+    <p class="tour-card-price">Từ <strong>550.000đ</strong> / người</p>
+  </div>
+</article>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="chon-tour">
+  <div class="container">
+    <p class="eyebrow">Chọn tour hợp sức</p>
+    <h2>Ba cấp độ, dựa trên con số cụ thể</h2>
+    <p class="section-lead">Cấp độ tính theo tổng quãng đường và tổng độ cao phải leo. Nếu hai con số rơi vào hai cấp khác nhau, chúng tôi lấy cấp cao hơn.</p>
+    <div class="level-grid">
+      <a class="level-panel" href="tours.html?level%5B%5D=easy">
+        <span class="level level-easy">Dễ</span>
+        <strong>Đến 10 km, leo đến 500 m</strong>
+        <span>Dành cho người mới, gia đình và những ngày muốn đi thong thả.</span>
+      </a>
+      <a class="level-panel" href="tours.html?level%5B%5D=medium">
+        <span class="level level-medium">Trung bình</span>
+        <strong>Đến 20 km, leo đến 1.200 m</strong>
+        <span>Dành cho người tập thể thao đều hoặc đã đi vài cung dễ.</span>
+      </a>
+      <a class="level-panel" href="tours.html?level%5B%5D=hard">
+        <span class="level level-hard">Khó</span>
+        <strong>Trên 20 km hoặc leo trên 1.200 m</strong>
+        <span>Dành cho người có kinh nghiệm và nền thể lực tốt.</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="lich-khoi-hanh">
+  <div class="container">
+    <p class="eyebrow">Lịch khởi hành</p>
+    <h2>Các đợt sắp đi còn chỗ</h2>
+    <ul class="departure-list">
+              <li>
+          <time datetime="2026-12-26">26/12/2026</time>
+          <div>
+            <a class="stretched-link" href="tour-ta-xua-san-may-2n1d.html">Tà Xùa săn mây</a>
+            <span>2 ngày 1 đêm · Trung bình</span>
+          </div>
+          <span class="seats">Còn 4 chỗ</span>
+          <strong>1.590.000đ</strong>
+        </li>
+              <li>
+          <time datetime="2026-12-26">26/12/2026</time>
+          <div>
+            <a class="stretched-link" href="tour-ta-van-ruong-bac-thang-1n.html">Tả Van – đường ruộng bậc thang</a>
+            <span>1 ngày · Dễ</span>
+          </div>
+          <span class="seats">Còn 11 chỗ</span>
+          <strong>550.000đ</strong>
+        </li>
+              <li>
+          <time datetime="2026-12-26">26/12/2026</time>
+          <div>
+            <a class="stretched-link" href="tour-hang-mua-trang-an-1n.html">Hang Múa – Tràng An</a>
+            <span>1 ngày · Dễ</span>
+          </div>
+          <span class="seats">Còn 4 chỗ</span>
+          <strong>590.000đ</strong>
+        </li>
+              <li>
+          <time datetime="2026-12-26">26/12/2026</time>
+          <div>
+            <a class="stretched-link" href="tour-lang-biang-1n.html">Rừng thông Lang Biang</a>
+            <span>1 ngày · Trung bình</span>
+          </div>
+          <span class="seats">Còn 4 chỗ</span>
+          <strong>650.000đ</strong>
+        </li>
+              <li>
+          <time datetime="2026-12-26">26/12/2026</time>
+          <div>
+            <a class="stretched-link" href="tour-nui-ba-den-2n1d.html">Núi Bà Đen cắm trại đêm</a>
+            <span>2 ngày 1 đêm · Trung bình</span>
+          </div>
+          <span class="seats">Còn 2 chỗ</span>
+          <strong>850.000đ</strong>
+        </li>
+          </ul>
+  </div>
+</section>
+
+<section class="section pt-0">
+  <div class="container">
+    <p class="eyebrow">Vì sao chọn Trekaholic</p>
+    <h2>Biết rõ trước khi đi</h2>
+    <div class="reason-grid">
+      <div><i class="bi bi-signpost-split" aria-hidden="true"></i><h3>Thông số thống nhất</h3><p>Mọi tour đều ghi quãng đường, độ cao và cấp độ theo cùng một cách tính.</p></div>
+      <div><i class="bi bi-calendar-check" aria-hidden="true"></i><h3>Thấy ngay số chỗ trống</h3><p>Mỗi đợt khởi hành hiển thị số chỗ còn lại, không cần nhắn tin hỏi.</p></div>
+      <div><i class="bi bi-bus-front" aria-hidden="true"></i><h3>Hai cách di chuyển</h3><p>Chọn trọn gói có xe đưa đón, hoặc tự đến điểm hẹn để tiết kiệm chi phí.</p></div>
+    </div>
+    <div class="cta-band">
+      <div><h2>Lần đầu đi trekking?</h2><p>Xem các tour cấp độ Dễ, quãng đường ngắn và ít leo dốc.</p></div>
+      <a class="btn btn-accent" href="tours.html?level%5B%5D=easy">Xem tour dễ</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <a class="brand" href="index.html"><span class="brand-mark"><i class="bi bi-triangle-fill" aria-hidden="true"></i></span>Trekaholic</a>
+        <p class="mt-3 mb-0">Tour trekking và cắm trại tại Việt Nam với thông số cung đường rõ ràng.</p>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h2>Khám phá</h2>
+        <ul>
+                      <li><a href="tours.html?location=north">Miền Bắc</a></li>
+                      <li><a href="tours.html?location=central">Miền Trung</a></li>
+                      <li><a href="tours.html?location=south">Miền Nam</a></li>
+                  </ul>
+      </div>
+      <div class="col-6 col-lg-3">
+        <h2>Hỗ trợ</h2>
+        <ul>
+          <li><a href="index.html#chon-tour">Chọn tour hợp sức</a></li>
+          <li><a href="index.html#lich-khoi-hanh">Lịch khởi hành</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3">
+        <h2>Liên hệ</h2>
+        <ul>
+          <li>lienhe@trekaholic.example</li>
+          <li>TP. Hồ Chí Minh</li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-note">Đồ án sinh viên UEH – Nhóm 2. Thông tin tour, giá và liên hệ là dữ liệu mẫu. Ảnh minh họa từ Unsplash. Bản demo giao diện, xuất ngày 21/12/2026.</p>
+  </div>
+</footer>
+<script src="assets/lib/bootstrap.bundle.min.js?v=1797822967" defer></script>
+<script src="assets/js/app.js?v=1797823288" defer></script>
+</body>
+</html>
